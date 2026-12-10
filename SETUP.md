@@ -9,8 +9,8 @@
    - `appsscript.json`: replace its contents. This turns on the Google Calendar service and makes the page public.
    - `Index.html`: click **+ → HTML**, name it `Index` (Apps Script adds the `.html`) and paste.
 4. **Set your availability.** At the top of `Code.gs`, edit `AVAILABILITY` with your real dates and times (Swiss time). Click 💾 to save.
-5. **Connect your calendar.** Pick `testSetup` from the function dropdown and click **Run**. Google asks for permission. Choose your Gmail account, click **Advanced → Go to Meet with Ginelle (unsafe)** (Google shows this warning for any personal script), then **Allow**. The log lists the slots James will see.
-6. **Deploy.** Click **Deploy → New deployment → ⚙️ Web app**. Set "Execute as" to **Me** and "Who has access" to **Anyone**, then click **Deploy** and copy the **Web app URL**. That URL is the link for James.
+5. **Connect your calendar.** Pick `testSetup` from the function dropdown and click **Run**. Google asks for permission. Choose your Gmail account, click **Advanced → Go to Meet with Ginelle (unsafe)** (Google shows this warning for any personal script), then **Allow**. The log lists the slots visitors will see.
+6. **Deploy.** Click **Deploy → New deployment → ⚙️ Web app**. Set "Execute as" to **Me** and "Who has access" to **Anyone**, then click **Deploy** and copy the **Web app URL**. That URL is your booking link: share it with anyone.
 7. **Test it.** Open the link in a private window and book a slot with a second email address of yours. Check that the event, the Meet link and both emails arrive. Then delete the test event from your calendar: that frees the slot again.
 
 To change something after you deploy, edit the code, then go to **Deploy → Manage deployments → ✏️ → Version: New version → Deploy**. The URL stays the same.
