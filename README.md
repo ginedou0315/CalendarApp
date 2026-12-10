@@ -25,7 +25,7 @@ I wanted my own way for people to book time with me, instead of a third-party to
 ```
 Visitor's browser                Google Apps Script (runs as me)         Google Calendar
 ─────────────────                ───────────────────────────────         ───────────────
-Index.html ── getSlots() ──────▶  build slots from AVAILABILITY
+Index.html ── getSlots() ──────▶  build slots from WEEKLY_HOURS
                                   drop past / too-soon slots
                                   Free/Busy query ─────────────────────▶ busy times
            ◀── free slots (UTC) ─ remove clashes (+ buffer)
@@ -46,7 +46,7 @@ pick slot, enter details
 
 ## Run your own copy
 
-See [SETUP.md](SETUP.md). In short: create an Apps Script project, paste in the three files, set `AVAILABILITY` in `Code.gs`, run `testSetup` once to grant calendar access, then **Deploy → Web app** (Execute as: Me, Access: Anyone).
+See [SETUP.md](SETUP.md). In short: create an Apps Script project, paste in the three files, set `WEEKLY_HOURS` in `Code.gs`, run `testSetup` once to grant calendar access, then **Deploy → Web app** (Execute as: Me, Access: Anyone).
 
 ## Ideas for next steps
 

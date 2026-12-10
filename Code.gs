@@ -5,7 +5,7 @@
  * How it works (short version):
  *  1. doGet() serves the booking page (Index.html).
  *  2. The page calls getSlots(): the server builds 20-minute slots from
- *     AVAILABILITY, removes anything in the past / too soon, and removes
+ *     WEEKLY_HOURS, removes anything in the past / too soon, and removes
  *     anything that clashes with a busy time in your Google Calendar.
  *  3. The page shows those slots in the visitor's own timezone.
  *  4. When the visitor books, bookSlot() takes a lock, re-checks the slot
@@ -19,27 +19,29 @@ const CONFIG = {
   SUBTITLE: '20-minute video call · Google Meet',
   OWNER_NAME: 'Ginelle',
 
-  TIMEZONE: 'Europe/Zurich',   // the timezone AVAILABILITY is written in
+  TIMEZONE: 'Europe/Zurich',   // the timezone WEEKLY_HOURS is written in
   CALENDAR_ID: 'primary',      // your main Google Calendar
 
   SLOT_MINUTES: 20,
   BUFFER_MINUTES: 10,          // gap kept free before/after each meeting
-  MIN_NOTICE_HOURS: 12,        // no bookings sooner than this
+  MIN_NOTICE_HOURS: 24,        // no bookings sooner than this
   MAX_BOOKINGS: 0,             // stop offering slots after this many upcoming bookings (0 = no limit)
 
   MEETING: 'meet',             // 'meet' = Google Meet link created automatically
                                // 'teams' = use TEAMS_LINK below
   TEAMS_LINK: '',
 
-  // Windows when you're available, in TIMEZONE.
-  // ⚠️ PLACEHOLDERS — replace with your real availability.
-  AVAILABILITY: [
-    { date: '2026-12-14', start: '09:00', end: '11:00' },
-    { date: '2026-12-15', start: '14:00', end: '16:00' },
-    { date: '2026-12-16', start: '09:00', end: '11:00' },
-    { date: '2026-12-17', start: '14:00', end: '16:00' },
-    { date: '2026-12-18', start: '09:00', end: '11:00' },
-  ],
+  // Your regular weekly hours, in TIMEZONE (1 = Monday … 7 = Sunday).
+  // Anything already in your Google Calendar is removed automatically.
+  WEEKLY_HOURS: {
+    1: [['09:00', '17:00']],
+    2: [['09:00', '17:00']],
+    3: [['09:00', '17:00']],
+    4: [['09:00', '17:00']],
+    5: [['09:00', '17:00']],
+  },
+  DAYS_AHEAD: 14,              // how far ahead people can book
+  DAYS_OFF: ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-31', '2027-01-01'],
 
   BOOKING_TAG: 'meetWithGinelle', // hidden marker on events this app creates
 };
@@ -128,15 +130,22 @@ function computeFreeSlots_() {
   const buffer = CONFIG.BUFFER_MINUTES * 60000;
   const earliest = Date.now() + CONFIG.MIN_NOTICE_HOURS * 3600000;
 
-  // 1. Turn availability windows into candidate slots.
+  // 1. Turn your weekly hours into candidate slots for the next DAYS_AHEAD days.
   let candidates = [];
-  CONFIG.AVAILABILITY.forEach(w => {
-    const winStart = Utilities.parseDate(`${w.date} ${w.start}`, CONFIG.TIMEZONE, 'yyyy-MM-dd HH:mm').getTime();
-    const winEnd = Utilities.parseDate(`${w.date} ${w.end}`, CONFIG.TIMEZONE, 'yyyy-MM-dd HH:mm').getTime();
-    for (let t = winStart; t + len <= winEnd; t += step) {
-      if (t >= earliest) candidates.push({ start: new Date(t), end: new Date(t + len) });
-    }
-  });
+  const noonToday = Utilities.parseDate(Utilities.formatDate(new Date(), CONFIG.TIMEZONE, 'yyyy-MM-dd') + ' 12:00', CONFIG.TIMEZONE, 'yyyy-MM-dd HH:mm');
+  for (let i = 0; i <= CONFIG.DAYS_AHEAD; i++) {
+    const day = new Date(noonToday.getTime() + i * 86400000);   // noon avoids daylight-saving edge cases
+    const date = Utilities.formatDate(day, CONFIG.TIMEZONE, 'yyyy-MM-dd');
+    const weekday = Number(Utilities.formatDate(day, CONFIG.TIMEZONE, 'u'));
+    if (CONFIG.DAYS_OFF.indexOf(date) !== -1) continue;
+    (CONFIG.WEEKLY_HOURS[weekday] || []).forEach(([from, to]) => {
+      const winStart = Utilities.parseDate(`${date} ${from}`, CONFIG.TIMEZONE, 'yyyy-MM-dd HH:mm').getTime();
+      const winEnd = Utilities.parseDate(`${date} ${to}`, CONFIG.TIMEZONE, 'yyyy-MM-dd HH:mm').getTime();
+      for (let t = winStart; t + len <= winEnd; t += step) {
+        if (t >= earliest) candidates.push({ start: new Date(t), end: new Date(t + len) });
+      }
+    });
+  }
   if (!candidates.length) return [];
 
   // 2. Ask Google Calendar when you're busy across that whole range.
