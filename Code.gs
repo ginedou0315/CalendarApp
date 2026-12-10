@@ -42,7 +42,7 @@ const CONFIG = {
     5: [['09:00', '12:00']],
   },
   DAYS_AHEAD: 14,              // how far ahead people can book
-  DAYS_OFF: ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-31', '2027-01-01'],
+  DAYS_OFF: ['2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-31', '2027-01-01'],
 
   BOOKING_TAG: 'kalendaria', // hidden marker on events this app creates
 };
