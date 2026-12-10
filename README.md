@@ -1,6 +1,8 @@
-# Meet with Ginelle: appointment booking app
+# KalenDaria
 
-A small, mobile-friendly booking page, similar to Calendly, built with **Google Apps Script** and **Google Calendar**. Visitors pick a free 20-minute slot in their own timezone. The app checks my live calendar, books the meeting, creates a Google Meet link and sends the invite automatically.
+**My own appointment booking app**
+
+KalenDaria is a small, mobile-friendly booking page, similar to Calendly, built with **Google Apps Script** and **Google Calendar**. Visitors pick a free 20-minute slot in their own timezone. The app checks my live calendar, books the meeting, creates a Google Meet link and sends the invite automatically.
 
 **Live page:** _[add your Apps Script web app URL here]_
 

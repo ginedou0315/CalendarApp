@@ -80,7 +80,7 @@
 <body>
 <main>
   <header>
-    <p class="eyebrow">Book a time</p>
+    <p class="eyebrow"><?= config.app ?> · Book a time</p>
     <h1><?= config.title ?></h1>
     <p class="sub"><?= config.subtitle ?></p>
   </header>
@@ -126,7 +126,7 @@
     <p class="muted">A calendar invite is on its way to your inbox. Looking forward to speaking with you!</p>
   </section>
 
-  <footer>Built by <a href="https://www.ginelledoubek.com" target="_blank" rel="noopener"><?= config.owner ?></a> with Google Apps Script &amp; Google Calendar ✨</footer>
+  <footer><?= config.app ?> · built by <a href="https://www.ginelledoubek.com" target="_blank" rel="noopener"><?= config.owner ?></a> with Google Apps Script &amp; Google Calendar ✨</footer>
 </main>
 
 <script>

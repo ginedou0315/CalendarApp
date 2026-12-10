@@ -1,5 +1,5 @@
 /**
- * Meet with Ginelle: appointment booking page
+ * KalenDaria: appointment booking app
  * A small booking app: Google Apps Script web app + Google Calendar.
  *
  * How it works (short version):
@@ -15,6 +15,7 @@
 
 // ─────────────────────────── SETTINGS ───────────────────────────
 const CONFIG = {
+  APP_NAME: 'KalenDaria',
   TITLE: 'Meet with Ginelle',
   SUBTITLE: '20-minute video call · Google Meet',
   OWNER_NAME: 'Ginelle',
@@ -43,15 +44,15 @@ const CONFIG = {
   DAYS_AHEAD: 14,              // how far ahead people can book
   DAYS_OFF: ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-31', '2027-01-01'],
 
-  BOOKING_TAG: 'meetWithGinelle', // hidden marker on events this app creates
+  BOOKING_TAG: 'kalendaria', // hidden marker on events this app creates
 };
 
 // ─────────────────────────── WEB APP ───────────────────────────
 function doGet() {
   const t = HtmlService.createTemplateFromFile('Index');
-  t.config = { title: CONFIG.TITLE, subtitle: CONFIG.SUBTITLE, owner: CONFIG.OWNER_NAME };
+  t.config = { app: CONFIG.APP_NAME, title: CONFIG.TITLE, subtitle: CONFIG.SUBTITLE, owner: CONFIG.OWNER_NAME };
   return t.evaluate()
-    .setTitle(CONFIG.TITLE)
+    .setTitle(CONFIG.TITLE + ' · ' + CONFIG.APP_NAME)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL); // lets you embed it on your website
 }
@@ -90,7 +91,7 @@ function bookSlot(startIso, name, email, note) {
     const event = {
       summary: `${name} & ${CONFIG.OWNER_NAME}`,
       description:
-        `${CONFIG.SLOT_MINUTES}-minute meeting booked via "${CONFIG.TITLE}".\n\n` +
+        `${CONFIG.SLOT_MINUTES}-minute meeting booked via ${CONFIG.APP_NAME}.\n\n` +
         `Booked by: ${name} <${email}>` +
         (note ? `\n\nNote:\n${note}` : '') +
         (CONFIG.MEETING === 'teams' && CONFIG.TEAMS_LINK ? `\n\nJoin on Microsoft Teams: ${CONFIG.TEAMS_LINK}` : ''),
