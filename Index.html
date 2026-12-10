@@ -3,54 +3,78 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Great+Vibes&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  /* Design tokens taken from ginelledoubek.com */
   :root {
-    --accent: #6d4bd8;          /* swap for your website's brand colour */
-    --accent-soft: #f1ecff;
-    --ink: #1d1b26;
-    --muted: #6b6878;
-    --line: #e6e3ee;
-    --bg: #faf9fc;
-    --card: #ffffff;
-    --error: #b42318;
-    --radius: 14px;
-    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    --bg: oklch(0.13 0.01 290);
+    --card: oklch(0.2 0.015 290);
+    --ink: oklch(0.92 0.045 60);
+    --muted: oklch(0.8 0.04 55);
+    --primary: oklch(0.62 0.25 300);
+    --primary-ink: oklch(0.98 0.01 60);
+    --secondary: oklch(0.24 0.05 295);
+    --orchid: oklch(0.71 0.2 350);
+    --peach: oklch(0.86 0.07 55);
+    --line: oklch(0.32 0.04 295);
+    --error: oklch(0.704 0.191 22.216);
+    --radius: 0.5rem;
+    --font-display: "Fraunces", Georgia, serif;
+    --font-sans: "Instrument Sans", system-ui, sans-serif;
+    --font-script: "Great Vibes", cursive;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--bg); line-height: 1.5; }
-  main { max-width: 640px; margin: 0 auto; padding: 32px 20px 48px; }
-  header { margin-bottom: 24px; }
-  .eyebrow { font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin: 0 0 6px; }
-  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; }
+  body { margin: 0; font-family: var(--font-sans); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased;
+         background: radial-gradient(900px 500px at 85% -10%, color-mix(in oklab, var(--primary) 22%, transparent), transparent 70%),
+                     radial-gradient(700px 400px at -10% 110%, color-mix(in oklab, var(--orchid) 14%, transparent), transparent 70%), var(--bg);
+         min-height: 100vh; }
+  main { max-width: 640px; margin: 0 auto; padding: 40px 20px 48px; }
+  header { margin-bottom: 28px; }
+  .eyebrow { font-size: 12px; font-weight: 600; color: var(--peach); letter-spacing: .14em; text-transform: uppercase; margin: 0 0 8px; }
+  h1, h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: 0; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 0 0 8px; }
+  .script { font-family: var(--font-script); font-weight: 400; color: var(--primary); font-size: 1.35em; }
   .sub { color: var(--muted); margin: 0; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
-  h2 { font-size: 16px; margin: 0 0 12px; }
+  .card { background: color-mix(in oklab, var(--card) 92%, transparent); border: 1px solid var(--line); border-radius: calc(var(--radius) + 8px);
+          padding: 22px; margin-bottom: 16px; box-shadow: 0 24px 55px -38px color-mix(in oklab, var(--primary) 65%, transparent); }
+  h2 { font-size: 20px; margin: 0 0 14px; }
   .tzrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: var(--muted); margin-bottom: 16px; }
-  select, input, textarea { font: inherit; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #fff; width: 100%; }
+  select, input, textarea { font: inherit; color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; background: var(--secondary); width: 100%; }
+  select option { background: var(--card); color: var(--ink); }
   .tzrow select { width: auto; max-width: 100%; padding: 6px 10px; }
-  select:focus, input:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .days { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 16px; }
-  .day { flex: 0 0 auto; min-width: 76px; text-align: center; border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 10px 8px; cursor: pointer; font: inherit; color: var(--ink); }
+  select:focus, input:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+  .days { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; }
+  .day { flex: 0 0 auto; min-width: 76px; text-align: center; border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); background: var(--secondary);
+         padding: 10px 8px; cursor: pointer; font: inherit; color: var(--ink); transition: transform 220ms ease, border-color 220ms ease; }
+  .day:hover { transform: translateY(-2px); border-color: var(--primary); }
   .day small { display: block; color: var(--muted); font-size: 12px; }
-  .day strong { display: block; font-size: 18px; }
-  .day[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .day strong { display: block; font-family: var(--font-display); font-size: 20px; }
+  .day[aria-pressed="true"] { border-color: transparent; background: linear-gradient(140deg, var(--primary), var(--orchid)); color: var(--primary-ink); }
+  .day[aria-pressed="true"] small { color: var(--primary-ink); }
   .times { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
-  .time { border: 1px solid var(--accent); color: var(--accent); background: #fff; border-radius: 10px; padding: 10px; font: inherit; font-weight: 600; cursor: pointer; }
-  .time:hover { background: var(--accent-soft); }
-  label { display: block; font-size: 14px; font-weight: 600; margin: 12px 0 6px; }
-  .chosen { background: var(--accent-soft); border-radius: 10px; padding: 12px; font-weight: 600; }
+  .time { border: 1px solid var(--primary); color: var(--ink); background: transparent; border-radius: var(--radius); padding: 10px; font: inherit; font-weight: 600; cursor: pointer;
+          transition: transform 220ms ease, background-color 220ms ease, box-shadow 220ms ease; }
+  .time:hover { background: color-mix(in oklab, var(--primary) 22%, transparent); transform: translateY(-2px); box-shadow: 0 10px 24px -12px color-mix(in oklab, var(--primary) 60%, transparent); }
+  label { display: block; font-size: 14px; font-weight: 600; margin: 14px 0 6px; }
+  .chosen { background: var(--secondary); border-left: 3px solid var(--orchid); border-radius: var(--radius); padding: 12px; font-weight: 600; }
   .actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
-  .btn { border: 0; border-radius: 10px; padding: 12px 18px; font: inherit; font-weight: 600; cursor: pointer; }
-  .btn.primary { background: var(--accent); color: #fff; }
-  .btn.primary:disabled { opacity: .6; cursor: wait; }
+  .btn { border: 0; border-radius: var(--radius); padding: 12px 20px; font: inherit; font-weight: 600; cursor: pointer; transition: transform 220ms ease, box-shadow 220ms ease; }
+  .btn.primary { background: var(--primary); color: var(--primary-ink); }
+  .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -12px color-mix(in oklab, var(--primary) 60%, transparent); }
+  .btn.primary:disabled { opacity: .6; cursor: wait; transform: none; }
   .btn.ghost { background: transparent; color: var(--muted); }
   .error { color: var(--error); font-size: 14px; margin-top: 10px; }
   .muted { color: var(--muted); font-size: 14px; }
   .done { text-align: center; }
-  .check { width: 56px; height: 56px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-size: 28px; margin: 4px auto 12px; }
-  a { color: var(--accent); }
+  .check { width: 60px; height: 60px; border-radius: 999px; background: linear-gradient(140deg, var(--primary), var(--orchid)); color: var(--primary-ink);
+           display: grid; place-items: center; font-size: 28px; margin: 4px auto 14px; box-shadow: 0 10px 25px -14px color-mix(in oklab, var(--orchid) 70%, transparent); }
+  a { color: var(--peach); }
   .hidden { display: none; }
-  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 24px; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; }
+  footer a { color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -102,7 +126,7 @@
     <p class="muted">A calendar invite is on its way to your inbox. Looking forward to speaking with you!</p>
   </section>
 
-  <footer>Built by <?= config.owner ?> with Google Apps Script &amp; Google Calendar</footer>
+  <footer>Built by <a href="https://www.ginelledoubek.com" target="_blank" rel="noopener"><?= config.owner ?></a> with Google Apps Script &amp; Google Calendar ✨</footer>
 </main>
 
 <script>

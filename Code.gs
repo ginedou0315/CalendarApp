@@ -16,7 +16,7 @@
 // ─────────────────────────── SETTINGS ───────────────────────────
 const CONFIG = {
   TITLE: 'Meet with Ginelle',
-  SUBTITLE: 'Headswap interview · 20 minutes · online',
+  SUBTITLE: '20-minute video interview · Google Meet',
   OWNER_NAME: 'Ginelle',
 
   TIMEZONE: 'Europe/Zurich',   // the timezone AVAILABILITY is written in
