@@ -1,5 +1,5 @@
 /**
- * Meet with Ginelle | Headswap Interview
+ * Meet with Ginelle: appointment booking page
  * A small booking app: Google Apps Script web app + Google Calendar.
  *
  * How it works (short version):
@@ -16,7 +16,7 @@
 // ─────────────────────────── SETTINGS ───────────────────────────
 const CONFIG = {
   TITLE: 'Meet with Ginelle',
-  SUBTITLE: '20-minute video interview · Google Meet',
+  SUBTITLE: '20-minute video call · Google Meet',
   OWNER_NAME: 'Ginelle',
 
   TIMEZONE: 'Europe/Zurich',   // the timezone AVAILABILITY is written in
@@ -25,7 +25,7 @@ const CONFIG = {
   SLOT_MINUTES: 20,
   BUFFER_MINUTES: 10,          // gap kept free before/after each meeting
   MIN_NOTICE_HOURS: 12,        // no bookings sooner than this
-  MAX_BOOKINGS: 1,             // stop offering slots after this many bookings (0 = no limit)
+  MAX_BOOKINGS: 0,             // stop offering slots after this many upcoming bookings (0 = no limit)
 
   MEETING: 'meet',             // 'meet' = Google Meet link created automatically
                                // 'teams' = use TEAMS_LINK below
@@ -41,7 +41,7 @@ const CONFIG = {
     { date: '2026-12-18', start: '09:00', end: '11:00' },
   ],
 
-  BOOKING_TAG: 'headswapBooking', // hidden marker on events this app creates
+  BOOKING_TAG: 'meetWithGinelle', // hidden marker on events this app creates
 };
 
 // ─────────────────────────── WEB APP ───────────────────────────
@@ -49,7 +49,7 @@ function doGet() {
   const t = HtmlService.createTemplateFromFile('Index');
   t.config = { title: CONFIG.TITLE, subtitle: CONFIG.SUBTITLE, owner: CONFIG.OWNER_NAME };
   return t.evaluate()
-    .setTitle(CONFIG.TITLE + ' | Headswap Interview')
+    .setTitle(CONFIG.TITLE)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL); // lets you embed it on your website
 }
@@ -79,16 +79,16 @@ function bookSlot(startIso, name, email, note) {
   if (!lock.tryLock(20000)) throw new Error('The booking page is busy. Please try again in a moment.');
 
   try {
-    if (bookingLimitReached_()) throw new Error('Sorry, this interview has already been booked.');
+    if (bookingLimitReached_()) throw new Error('Sorry, all times are booked right now.');
 
     // Re-check against the live calendar right now, not what the page showed earlier.
     const slot = computeFreeSlots_().find(s => s.start.toISOString() === startIso);
     if (!slot) throw new Error('Sorry, that time was just taken. Please pick another slot.');
 
     const event = {
-      summary: `Headswap interview: ${name} & ${CONFIG.OWNER_NAME}`,
+      summary: `${name} & ${CONFIG.OWNER_NAME}`,
       description:
-        `20-minute interview booked via "${CONFIG.TITLE}".\n\n` +
+        `${CONFIG.SLOT_MINUTES}-minute meeting booked via "${CONFIG.TITLE}".\n\n` +
         `Booked by: ${name} <${email}>` +
         (note ? `\n\nNote:\n${note}` : '') +
         (CONFIG.MEETING === 'teams' && CONFIG.TEAMS_LINK ? `\n\nJoin on Microsoft Teams: ${CONFIG.TEAMS_LINK}` : ''),
@@ -175,7 +175,7 @@ function notifyOwner_(name, email, note, slot, joinLink) {
   MailApp.sendEmail({
     to: Session.getEffectiveUser().getEmail(),
     subject: `New booking: ${name}, ${when}`,
-    body: `${name} <${email}> booked a 20-minute interview.\n\nWhen: ${when}` +
+    body: `${name} <${email}> booked a ${CONFIG.SLOT_MINUTES}-minute meeting.\n\nWhen: ${when}` +
       (joinLink ? `\nJoin: ${joinLink}` : '') +
       (note ? `\n\nNote:\n${note}` : '') +
       `\n\nIt's already in your Google Calendar.`,

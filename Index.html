@@ -80,7 +80,7 @@
 <body>
 <main>
   <header>
-    <p class="eyebrow">Headswap interview</p>
+    <p class="eyebrow">Book a time</p>
     <h1><?= config.title ?></h1>
     <p class="sub"><?= config.subtitle ?></p>
   </header>
@@ -189,7 +189,7 @@
       .withSuccessHandler(res => {
         $('loading').classList.add('hidden');
         state.slots = res.slots || [];
-        if (res.full) showError('pick-error', 'This interview has already been booked. Thank you!');
+        if (res.full) showError('pick-error', 'All times are booked right now. Please get in touch by email.');
         else if (!state.slots.length) showError('pick-error', 'No times are available right now. Please get in touch by email.');
         else showError('pick-error', '');
         render();

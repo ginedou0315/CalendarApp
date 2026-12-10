@@ -1,4 +1,4 @@
-# Meet with Ginelle: interview booking app
+# Meet with Ginelle: appointment booking app
 
 A small, mobile-friendly booking page, similar to Calendly, built with **Google Apps Script** and **Google Calendar**. Visitors pick a free 20-minute slot in their own timezone. The app checks my live calendar, books the meeting, creates a Google Meet link and sends the invite automatically.
 
@@ -8,7 +8,7 @@ A small, mobile-friendly booking page, similar to Calendly, built with **Google 
 
 ## Why I built it
 
-Headswap asked me to set up a simple way for them to book an interview with me. I could have used Calendly. Instead, I built the workflow myself to show the kind of automation I'd bring to CRM and operations work: a real integration, business rules and no manual steps.
+I wanted my own way for people to book time with me, instead of a third-party tool like Calendly. Building it myself also shows the kind of automation I bring to CRM and operations work: a real integration, business rules and no manual steps.
 
 ## Features
 
