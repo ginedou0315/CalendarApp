@@ -4,7 +4,7 @@
 
 KalenDaria is a small, mobile-friendly booking page, similar to Calendly, built with **Google Apps Script** and **Google Calendar**. Visitors pick a free 20-minute slot in their own timezone. The app checks my live calendar, books the meeting, creates a Google Meet link and sends the invite automatically.
 
-**Live page:** _[add your Apps Script web app URL here]_
+**Live page:** [Book a time with me 📅](https://script.google.com/macros/s/AKfycbwc2WUN0Ppsa5LWzD2l5ytH7tGxE6QyF8A7FXkJ-aFR2NPDtStSoJGXSFF3So14N8BG/exec)
 
 <img src="docs/booking-flow.png" alt="KalenDaria booking flow: pick a time, enter details, booking confirmed">
 
