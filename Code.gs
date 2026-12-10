@@ -35,10 +35,10 @@ const CONFIG = {
   // Your regular weekly hours, in TIMEZONE (1 = Monday … 7 = Sunday).
   // Anything already in your Google Calendar is removed automatically.
   WEEKLY_HOURS: {
-    1: [['09:00', '17:00']],
-    2: [['09:00', '17:00']],
-    3: [['09:00', '17:00']],
-    4: [['09:00', '17:00']],
+    1: [['09:00', '12:00'], ['13:00', '17:00']],   // lunch 12–13
+    2: [['09:00', '12:00'], ['13:00', '17:00']],   // lunch 12–13
+    3: [['09:00', '12:00'], ['13:00', '17:00']],   // lunch 12–13
+    4: [['09:00', '12:00'], ['13:00', '17:00']],   // lunch 12–13
     5: [['09:00', '12:00']],
   },
   DAYS_AHEAD: 14,              // how far ahead people can book

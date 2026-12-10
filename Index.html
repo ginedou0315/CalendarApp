@@ -46,6 +46,10 @@
   .tzrow select { width: auto; max-width: 100%; padding: 6px 10px; }
   select:focus, input:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
   .days { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; }
+  .days { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .days::-webkit-scrollbar { height: 6px; }
+  .days::-webkit-scrollbar-track { background: transparent; }
+  .days::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; }
   .day { flex: 0 0 auto; min-width: 76px; text-align: center; border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); background: var(--secondary);
          padding: 10px 8px; cursor: pointer; font: inherit; color: var(--ink); transition: transform 220ms ease, border-color 220ms ease; }
   .day:hover { transform: translateY(-2px); border-color: var(--primary); }
