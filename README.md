@@ -6,7 +6,7 @@ KalenDaria is a small, mobile-friendly booking page, similar to Calendly, built 
 
 **Live page:** _[add your Apps Script web app URL here]_
 
-<img src="docs/screenshot.png" alt="Booking page showing dates and available times" width="360">
+<img src="docs/booking-flow.png" alt="KalenDaria booking flow: pick a time, enter details, booking confirmed">
 
 ## Why I built it
 

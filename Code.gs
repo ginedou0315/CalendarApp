@@ -17,7 +17,7 @@
 const CONFIG = {
   APP_NAME: 'KalenDaria',
   TITLE: 'Meet with Ginelle',
-  SUBTITLE: '20-minute video call · Google Meet',
+  SUBTITLE: '⏱️ 20 minutes  ·  🎥 Google Meet  ·  🌍 any timezone',
   OWNER_NAME: 'Ginelle',
 
   TIMEZONE: 'Europe/Zurich',   // the timezone WEEKLY_HOURS is written in
