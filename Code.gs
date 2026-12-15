@@ -41,7 +41,7 @@ const CONFIG = {
     4: [['09:00', '12:00'], ['13:00', '17:00']],   // lunch 12–13
     5: [['09:00', '12:00']],
   },
-  DAYS_AHEAD: 14,              // how far ahead people can book
+  DAYS_AHEAD: 45,              // how far ahead people can book (about 6 weeks)
   DAYS_OFF: ['2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-31', '2027-01-01'],
 
   BOOKING_TAG: 'kalendaria', // hidden marker on events this app creates
@@ -159,13 +159,21 @@ function computeFreeSlots_() {
 }
 
 function getBusy_(from, to) {
-  const res = Calendar.Freebusy.query({
-    timeMin: new Date(from.getTime() - 3600000).toISOString(),
-    timeMax: new Date(to.getTime() + 3600000).toISOString(),
-    items: [{ id: CONFIG.CALENDAR_ID }],
-  });
-  const cal = res.calendars[CONFIG.CALENDAR_ID] || res.calendars[Object.keys(res.calendars)[0]] || {};
-  return (cal.busy || []).map(b => ({ start: new Date(b.start).getTime(), end: new Date(b.end).getTime() }));
+  // Ask Google Calendar in 14-day chunks: Free/Busy rejects very long ranges.
+  const CHUNK = 14 * 86400000;
+  const start = from.getTime() - 3600000;
+  const end = to.getTime() + 3600000;
+  let busy = [];
+  for (let t = start; t < end; t += CHUNK) {
+    const res = Calendar.Freebusy.query({
+      timeMin: new Date(t).toISOString(),
+      timeMax: new Date(Math.min(t + CHUNK, end)).toISOString(),
+      items: [{ id: CONFIG.CALENDAR_ID }],
+    });
+    const cal = res.calendars[CONFIG.CALENDAR_ID] || res.calendars[Object.keys(res.calendars)[0]] || {};
+    busy = busy.concat((cal.busy || []).map(b => ({ start: new Date(b.start).getTime(), end: new Date(b.end).getTime() })));
+  }
+  return busy;
 }
 
 function bookingLimitReached_() {
